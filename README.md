@@ -93,3 +93,97 @@ RSS 抓取 → 时间过滤 → AI 评分+分类 → AI 摘要+翻译 → 趋势
 > Simon Willison · Paul Graham · Dan Abramov · Gwern · Krebs on Security · Antirez · John Gruber · Troy Hunt · Mitchell Hashimoto · Steve Blank · Eli Bendersky · Fabien Sanglard ...
 
 完整列表内嵌于 `scripts/digest.ts`。
+
+## 附加工具：公众号转小红书改写器（本地网页）
+
+新增 `web/xhs-rewriter.html`，打开即可使用：
+
+- 页面输入框可直接粘贴公众号文章
+- 点击按钮生成结果
+- 页面直接展示：3个标题、正文、结尾引导、封面文案
+- 每个结果区块都支持一键复制
+- 界面保持简洁，适合本地快速改稿
+
+### 使用方式
+
+```bash
+# 在仓库根目录启动本地静态服务
+python -m http.server 8000
+```
+
+浏览器访问：
+
+```text
+http://localhost:8000/web/xhs-rewriter.html
+```
+
+> 页面会调用 Gemini API，请在页面里填写 API Key。
+
+
+## 打包 Windows 可执行文件（EXE）
+
+下面是完整步骤（推荐使用 Bun 原生编译）：
+
+### 1) 准备环境
+
+在任意可联网环境安装 Bun（Windows PowerShell）：
+
+```powershell
+powershell -c "irm bun.sh/install.ps1 | iex"
+```
+
+安装后确认版本：
+
+```powershell
+bun --version
+```
+
+### 2) 编译为 Windows EXE
+
+在仓库根目录执行：
+
+```powershell
+bun build --compile --minify \
+  --target=bun-windows-x64 \
+  ./scripts/xhs-webapp.ts \
+  --outfile ./dist/xhs-rewriter.exe
+```
+
+如果你就是在 Windows x64 本机编译，也可省略 `--target`：
+
+```powershell
+bun build --compile --minify ./scripts/xhs-webapp.ts --outfile ./dist/xhs-rewriter.exe
+```
+
+### 3) 运行 EXE
+
+```powershell
+.\dist\xhs-rewriter.exe
+```
+
+启动后程序会：
+
+- 本地监听 `http://127.0.0.1:3210`
+- 自动打开浏览器
+- 页面内填写 Gemini API Key 后即可粘贴文章并生成内容
+
+> 如果不希望自动打开浏览器，可先设置环境变量：
+
+```powershell
+$env:NO_OPEN="1"
+.\dist\xhs-rewriter.exe
+```
+
+### 4) 验证是否成功
+
+在另一个 PowerShell 窗口执行：
+
+```powershell
+curl http://127.0.0.1:3210/health
+```
+
+返回 `ok` 即表示 EXE 正常运行。
+
+### 5) 分发给他人
+
+把 `dist/xhs-rewriter.exe` 发给对方即可（单文件）。
