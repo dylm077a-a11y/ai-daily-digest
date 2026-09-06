@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI玄学咨询助手</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <main class="container">
+    <header class="hero card">
+      <p class="tag">AI 玄学咨询</p>
+      <h1>AI玄学咨询助手</h1>
+      <p class="subtitle">输入你的基本信息和问题，生成一份简洁清晰的分析参考</p>
+    </header>
+
+    <section class="card form-card">
+      <form id="consultForm" novalidate>
+        <div class="grid">
+          <label>
+            性别
+            <select id="gender" required>
+              <option value="">请选择</option>
+              <option value="男">男</option>
+              <option value="女">女</option>
+              <option value="不便透露">不便透露</option>
+            </select>
+          </label>
+
+          <label>
+            出生年份
+            <input id="year" type="number" inputmode="numeric" placeholder="例如：1996" min="1900" max="2026" required />
+          </label>
+
+          <label>
+            出生月份
+            <input id="month" type="number" inputmode="numeric" placeholder="1-12" min="1" max="12" required />
+          </label>
+
+          <label>
+            出生日
+            <input id="day" type="number" inputmode="numeric" placeholder="1-31" min="1" max="31" required />
+          </label>
+
+          <label>
+            出生时辰（可选）
+            <select id="hour">
+              <option value="">暂不填写</option>
+              <option value="子时（23:00-00:59）">子时（23:00-00:59）</option>
+              <option value="丑时（01:00-02:59）">丑时（01:00-02:59）</option>
+              <option value="寅时（03:00-04:59）">寅时（03:00-04:59）</option>
+              <option value="卯时（05:00-06:59）">卯时（05:00-06:59）</option>
+              <option value="辰时（07:00-08:59）">辰时（07:00-08:59）</option>
+              <option value="巳时（09:00-10:59）">巳时（09:00-10:59）</option>
+              <option value="午时（11:00-12:59）">午时（11:00-12:59）</option>
+              <option value="未时（13:00-14:59）">未时（13:00-14:59）</option>
+              <option value="申时（15:00-16:59）">申时（15:00-16:59）</option>
+              <option value="酉时（17:00-18:59）">酉时（17:00-18:59）</option>
+              <option value="戌时（19:00-20:59）">戌时（19:00-20:59）</option>
+              <option value="亥时（21:00-22:59）">亥时（21:00-22:59）</option>
+            </select>
+          </label>
+
+          <label>
+            咨询主题
+            <select id="topic" required>
+              <option value="">请选择</option>
+              <option value="感情">感情</option>
+              <option value="事业">事业</option>
+              <option value="财运">财运</option>
+              <option value="人际">人际</option>
+              <option value="综合">综合</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="full-width">
+          当前问题描述
+          <textarea id="question" rows="5" maxlength="280" placeholder="请描述你当下最在意的一件事，例如：最近和伴侣沟通总是误会，我不知道该坚持还是先冷静。" required></textarea>
+        </label>
+
+        <p id="formError" class="error" aria-live="polite"></p>
+
+        <button id="analyzeBtn" type="button" class="primary-btn">开始分析</button>
+      </form>
+    </section>
+
+    <section id="loading" class="card loading hidden" aria-live="polite">
+      <div class="spinner"></div>
+      <p>正在整理你的咨询重点，请稍候…</p>
+    </section>
+
+    <section id="report" class="card report hidden" aria-live="polite">
+      <h2>分析报告</h2>
+      <ul class="report-list">
+        <li>
+          <h3>核心判断</h3>
+          <p id="coreJudgement"></p>
+        </li>
+        <li>
+          <h3>当前状态</h3>
+          <p id="currentState"></p>
+        </li>
+        <li>
+          <h3>风险提醒</h3>
+          <p id="riskAlert"></p>
+        </li>
+        <li>
+          <h3>行动建议</h3>
+          <p id="actionPlan"></p>
+        </li>
+        <li>
+          <h3>一句话结论</h3>
+          <p id="oneLineConclusion" class="highlight"></p>
+        </li>
+      </ul>
+
+      <div class="cta-box">
+        <h3>需要更详细的一对一深度分析？</h3>
+        <p>可继续咨询感情、复合、事业选择、财运规划等问题</p>
+        <div class="cta-actions">
+          <button id="copyBtn" class="secondary-btn" type="button">复制本次结果</button>
+          <a id="contactBtn" class="primary-btn" href="https://example.com/contact" target="_blank" rel="noopener noreferrer">联系咨询</a>
+        </div>
+        <div class="social-links">
+          <a href="https://example.com/wechat" target="_blank" rel="noopener noreferrer">微信咨询入口（占位）</a>
+          <a href="https://example.com/telegram" target="_blank" rel="noopener noreferrer">Telegram咨询入口（占位）</a>
+          <a href="https://example.com/xiaohongshu" target="_blank" rel="noopener noreferrer">小红书主页（占位）</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    本页面内容仅供参考，不替代现实决策
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

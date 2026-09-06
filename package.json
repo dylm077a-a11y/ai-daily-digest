@@ -1,0 +1,9 @@
+{
+  "name": "ai-metaphysics-consulting",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --hot server.ts",
+    "start": "bun run server.ts"
+  }
+}
